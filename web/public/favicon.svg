@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Dark rounded background, matching the BL'27 dark slate theme bg -->
+  <rect width="32" height="32" rx="6" fill="#0f151d"/>
+
+  <!-- "BL" wordmark in cream — the two leagues under one badge -->
+  <text x="14" y="22"
+        text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-weight="900"
+        font-style="italic"
+        font-size="16"
+        letter-spacing="-1"
+        fill="#eef4f2">BL</text>
+
+  <!-- Two accent dots: azure = Ligue 1, amber = Bundesliga -->
+  <circle cx="26" cy="6" r="3.2" fill="#2f8bec"/>
+  <circle cx="26" cy="14" r="3.2" fill="#f0a020"/>
+</svg>

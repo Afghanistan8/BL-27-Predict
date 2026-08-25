@@ -1,0 +1,24 @@
+{
+  "name": "bl27-predict-deploy",
+  "version": "1.0.0",
+  "description": "BL'27 Predict — 2026/27 Ligue 1 + Bundesliga pari-mutuel prediction market: deploy + live-score backend",
+  "type": "module",
+  "scripts": {
+    "check-env": "node check-env.js",
+    "fixtures": "python generate_fixtures.py",
+    "deploy": "node deploy.js",
+    "deploy:fl1": "node deploy.js --league FL1",
+    "deploy:bl1": "node deploy.js --league BL1",
+    "deploy:ai": "node deploy-ai.js",
+    "match-ids": "node match-ids.js",
+    "scores": "node live-scores.js",
+    "check-ai": "node check-ai.js",
+    "test": "python -m pytest tests/ -v"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "ably": "^2.5.0",
+    "dotenv": "^16.4.0",
+    "genlayer-js": "^1.1.8"
+  }
+}

@@ -1,0 +1,326 @@
+[
+  {
+    "team_id": 16,
+    "league": "BL1",
+    "name": "FC Augsburg",
+    "short_name": "Augsburg",
+    "tla": "FCA",
+    "bbc_name": "Augsburg",
+    "crest": "https://crests.football-data.org/16.png"
+  },
+  {
+    "team_id": 3,
+    "league": "BL1",
+    "name": "Bayer 04 Leverkusen",
+    "short_name": "Leverkusen",
+    "tla": "B04",
+    "bbc_name": "Bayer 04 Leverkusen",
+    "crest": "https://crests.football-data.org/3.png"
+  },
+  {
+    "team_id": 5,
+    "league": "BL1",
+    "name": "FC Bayern München",
+    "short_name": "Bayern",
+    "tla": "FCB",
+    "bbc_name": "Bayern Munich",
+    "crest": "https://crests.football-data.org/5.png"
+  },
+  {
+    "team_id": 4,
+    "league": "BL1",
+    "name": "Borussia Dortmund",
+    "short_name": "Dortmund",
+    "tla": "BVB",
+    "bbc_name": "Borussia Dortmund",
+    "crest": "https://crests.football-data.org/4.png"
+  },
+  {
+    "team_id": 18,
+    "league": "BL1",
+    "name": "Borussia Mönchengladbach",
+    "short_name": "M'gladbach",
+    "tla": "BMG",
+    "bbc_name": "Borussia M'gladbach",
+    "crest": "https://crests.football-data.org/18.png"
+  },
+  {
+    "team_id": 19,
+    "league": "BL1",
+    "name": "Eintracht Frankfurt",
+    "short_name": "Frankfurt",
+    "tla": "SGE",
+    "bbc_name": "Eintracht Frankfurt",
+    "crest": "https://crests.football-data.org/19.png"
+  },
+  {
+    "team_id": 719,
+    "league": "BL1",
+    "name": "SV 07 Elversberg",
+    "short_name": "Elversberg",
+    "tla": "ELV",
+    "bbc_name": "Elversberg",
+    "crest": "https://crests.football-data.org/719.png"
+  },
+  {
+    "team_id": 17,
+    "league": "BL1",
+    "name": "SC Freiburg",
+    "short_name": "Freiburg",
+    "tla": "SCF",
+    "bbc_name": "Freiburg",
+    "crest": "https://crests.football-data.org/17.png"
+  },
+  {
+    "team_id": 7,
+    "league": "BL1",
+    "name": "Hamburger SV",
+    "short_name": "HSV",
+    "tla": "HSV",
+    "bbc_name": "Hamburger SV",
+    "crest": "https://crests.football-data.org/7.png"
+  },
+  {
+    "team_id": 2,
+    "league": "BL1",
+    "name": "TSG 1899 Hoffenheim",
+    "short_name": "Hoffenheim",
+    "tla": "TSG",
+    "bbc_name": "Hoffenheim",
+    "crest": "https://crests.football-data.org/2.png"
+  },
+  {
+    "team_id": 1,
+    "league": "BL1",
+    "name": "1. FC Köln",
+    "short_name": "1. FC Köln",
+    "tla": "KOE",
+    "bbc_name": "Koln",
+    "crest": "https://crests.football-data.org/1.png"
+  },
+  {
+    "team_id": 15,
+    "league": "BL1",
+    "name": "1. FSV Mainz 05",
+    "short_name": "Mainz",
+    "tla": "M05",
+    "bbc_name": "Mainz 05",
+    "crest": "https://crests.football-data.org/15.png"
+  },
+  {
+    "team_id": 29,
+    "league": "BL1",
+    "name": "SC Paderborn 07",
+    "short_name": "SC Paderborn",
+    "tla": "SCP",
+    "bbc_name": "Paderborn",
+    "crest": "https://crests.football-data.org/29.png"
+  },
+  {
+    "team_id": 721,
+    "league": "BL1",
+    "name": "RB Leipzig",
+    "short_name": "RB Leipzig",
+    "tla": "RBL",
+    "bbc_name": "RB Leipzig",
+    "crest": "https://crests.football-data.org/721.png"
+  },
+  {
+    "team_id": 6,
+    "league": "BL1",
+    "name": "FC Schalke 04",
+    "short_name": "Schalke",
+    "tla": "S04",
+    "bbc_name": "Schalke 04",
+    "crest": "https://crests.football-data.org/6.png"
+  },
+  {
+    "team_id": 10,
+    "league": "BL1",
+    "name": "VfB Stuttgart",
+    "short_name": "Stuttgart",
+    "tla": "VFB",
+    "bbc_name": "Stuttgart",
+    "crest": "https://crests.football-data.org/10.png"
+  },
+  {
+    "team_id": 28,
+    "league": "BL1",
+    "name": "1. FC Union Berlin",
+    "short_name": "Union Berlin",
+    "tla": "UNB",
+    "bbc_name": "Union Berlin",
+    "crest": "https://crests.football-data.org/28.png"
+  },
+  {
+    "team_id": 12,
+    "league": "BL1",
+    "name": "SV Werder Bremen",
+    "short_name": "Bremen",
+    "tla": "SVW",
+    "bbc_name": "Werder Bremen",
+    "crest": "https://crests.football-data.org/12.png"
+  },
+  {
+    "team_id": 532,
+    "league": "FL1",
+    "name": "Angers SCO",
+    "short_name": "Angers SCO",
+    "tla": "ANG",
+    "bbc_name": "Angers",
+    "crest": "https://crests.football-data.org/532.png"
+  },
+  {
+    "team_id": 519,
+    "league": "FL1",
+    "name": "AJ Auxerre",
+    "short_name": "Auxerre",
+    "tla": "AJA",
+    "bbc_name": "Auxerre",
+    "crest": "https://crests.football-data.org/519.png"
+  },
+  {
+    "team_id": 512,
+    "league": "FL1",
+    "name": "Stade Brestois 29",
+    "short_name": "Brest",
+    "tla": "BRE",
+    "bbc_name": "Brest",
+    "crest": "https://crests.football-data.org/512.png"
+  },
+  {
+    "team_id": 533,
+    "league": "FL1",
+    "name": "Le Havre AC",
+    "short_name": "Le Havre",
+    "tla": "HAC",
+    "bbc_name": "Le Havre",
+    "crest": "https://crests.football-data.org/533.png"
+  },
+  {
+    "team_id": 535,
+    "league": "FL1",
+    "name": "Le Mans FC",
+    "short_name": "Le Mans",
+    "tla": "LMF",
+    "bbc_name": "Le Mans",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg"
+  },
+  {
+    "team_id": 546,
+    "league": "FL1",
+    "name": "Racing Club de Lens",
+    "short_name": "RC Lens",
+    "tla": "RCL",
+    "bbc_name": "Lens",
+    "crest": "https://crests.football-data.org/546.png"
+  },
+  {
+    "team_id": 521,
+    "league": "FL1",
+    "name": "Lille OSC",
+    "short_name": "Lille",
+    "tla": "LIL",
+    "bbc_name": "Lille",
+    "crest": "https://crests.football-data.org/521.png"
+  },
+  {
+    "team_id": 525,
+    "league": "FL1",
+    "name": "FC Lorient",
+    "short_name": "Lorient",
+    "tla": "FCL",
+    "bbc_name": "Lorient",
+    "crest": "https://crests.football-data.org/525.png"
+  },
+  {
+    "team_id": 516,
+    "league": "FL1",
+    "name": "Olympique de Marseille",
+    "short_name": "Marseille",
+    "tla": "MAR",
+    "bbc_name": "Marseille",
+    "crest": "https://crests.football-data.org/516.png"
+  },
+  {
+    "team_id": 548,
+    "league": "FL1",
+    "name": "AS Monaco FC",
+    "short_name": "Monaco",
+    "tla": "ASM",
+    "bbc_name": "Monaco",
+    "crest": "https://crests.football-data.org/548.png"
+  },
+  {
+    "team_id": 522,
+    "league": "FL1",
+    "name": "OGC Nice",
+    "short_name": "Nice",
+    "tla": "NIC",
+    "bbc_name": "Nice",
+    "crest": "https://crests.football-data.org/522.png"
+  },
+  {
+    "team_id": 523,
+    "league": "FL1",
+    "name": "Olympique Lyonnais",
+    "short_name": "Olympique Lyon",
+    "tla": "LYO",
+    "bbc_name": "Olympique Lyonnais",
+    "crest": "https://crests.football-data.org/523.png"
+  },
+  {
+    "team_id": 1045,
+    "league": "FL1",
+    "name": "Paris FC",
+    "short_name": "Paris FC",
+    "tla": "PFC",
+    "bbc_name": "Paris FC",
+    "crest": "https://crests.football-data.org/1045.png"
+  },
+  {
+    "team_id": 524,
+    "league": "FL1",
+    "name": "Paris Saint-Germain FC",
+    "short_name": "PSG",
+    "tla": "PSG",
+    "bbc_name": "Paris Saint-Germain",
+    "crest": "https://crests.football-data.org/524.png"
+  },
+  {
+    "team_id": 529,
+    "league": "FL1",
+    "name": "Stade Rennais FC 1901",
+    "short_name": "Stade Rennais",
+    "tla": "REN",
+    "bbc_name": "Rennes",
+    "crest": "https://crests.football-data.org/529.png"
+  },
+  {
+    "team_id": 576,
+    "league": "FL1",
+    "name": "RC Strasbourg Alsace",
+    "short_name": "Strasbourg",
+    "tla": "RC ",
+    "bbc_name": "Strasbourg",
+    "crest": "https://crests.football-data.org/576.png"
+  },
+  {
+    "team_id": 511,
+    "league": "FL1",
+    "name": "Toulouse FC",
+    "short_name": "Toulouse",
+    "tla": "TOU",
+    "bbc_name": "Toulouse",
+    "crest": "https://crests.football-data.org/511.png"
+  },
+  {
+    "team_id": 531,
+    "league": "FL1",
+    "name": "ES Troyes AC",
+    "short_name": "Troyes",
+    "tla": "ETR",
+    "bbc_name": "Troyes",
+    "crest": "https://crests.football-data.org/531.png"
+  }
+]

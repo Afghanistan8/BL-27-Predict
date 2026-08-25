@@ -1,0 +1,24 @@
+[
+  {
+    "match_id": "fl1_2027_md01_03",
+    "league": "FL1",
+    "external_match_id": 999001,
+    "home": "Paris Saint-Germain",
+    "away": "Marseille",
+    "home_full": "Paris Saint-Germain FC",
+    "away_full": "Olympique de Marseille",
+    "kickoff_ts": 1787425200,
+    "matchday": 1
+  },
+  {
+    "match_id": "bl1_2027_md01_09",
+    "league": "BL1",
+    "external_match_id": 999002,
+    "home": "Bayern Munich",
+    "away": "Borussia Dortmund",
+    "home_full": "FC Bayern München",
+    "away_full": "Borussia Dortmund",
+    "kickoff_ts": 1788021000,
+    "matchday": 1
+  }
+]
