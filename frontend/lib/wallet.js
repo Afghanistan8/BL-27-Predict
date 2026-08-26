@@ -70,10 +70,24 @@ export function subscribe(cb) {
 }
 
 function setState(patch) {
-  state = { ...state, ...patch };
-  state.isStudionet = toHexChainId(state.chainId) === STUDIONET.chainId.toLowerCase();
+  const prev = state;
+  const next = { ...state, ...patch };
+  next.isStudionet = toHexChainId(next.chainId) === STUDIONET.chainId.toLowerCase();
+  state = next;
+
   if (state.address) localStorage.setItem('bl27-last-address', state.address);
   else localStorage.removeItem('bl27-last-address');
+
+  // Only notify when something ACTUALLY changed. ensureStudionet() runs before
+  // every signed tx and re-sets the chainId to the value it already had; if that
+  // still notified, subscribers would re-render the page in the middle of a
+  // submit — wiping the user's selected pick and stake mid-transaction.
+  const unchanged =
+    prev.address === state.address &&
+    toHexChainId(prev.chainId) === toHexChainId(state.chainId) &&
+    prev.isStudionet === state.isStudionet;
+  if (unchanged) return;
+
   subs.forEach((cb) => cb(state));
 }
 

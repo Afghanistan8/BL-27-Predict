@@ -264,7 +264,7 @@ export default function MatchPage({ params }: { params: Promise<{ id: string }> 
             <p className="eyebrow">Your pick</p>
             <div className="my-prediction-content">
               <div>
-                <div className="my-prediction-pick">{mine.pick.toUpperCase()}</div>
+                <div className="my-prediction-pick">{String(mine.pick || "—").toUpperCase()}</div>
                 <div className="my-prediction-stake">{formatGen(BigInt(mine.stake_wei))} GEN staked</div>
               </div>
               <div>

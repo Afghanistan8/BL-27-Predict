@@ -735,7 +735,7 @@ function renderMyPredictionPanel(mine, m) {
       <p class="eyebrow">Your pick</p>
       <div class="my-prediction-content">
         <div>
-          <div class="my-prediction-pick">${escapeHtml(mine.pick.toUpperCase())}</div>
+          <div class="my-prediction-pick">${escapeHtml(String(mine.pick || '—').toUpperCase())}</div>
           <div class="my-prediction-stake">${formatGen(mine.stake)} GEN staked</div>
         </div>
         <div>
@@ -845,25 +845,39 @@ function attachMatchDetailEvents() {
   submitBtn?.addEventListener('click', async () => {
     if (submitBtn.disabled) return;
     const state = getWalletState();
+
+    // Snapshot everything BEFORE the first await. `currentPick` and
+    // `currentMatch` are module-level and get reset by attachMatchDetailEvents()
+    // whenever the view re-renders — and signing a tx can trigger exactly that,
+    // because the wallet layer notifies subscribers mid-flight. Reading them
+    // after an await once threw "Cannot read properties of null" on a
+    // prediction that had actually succeeded.
+    const pick = currentPick;
     const stake = parseFloat(stakeInput.value);
+    const matchId = currentMatch.match_id;
+    const contractAddress = currentMatch.contract_address;
+    if (!pick) return;
+
     submitBtn.disabled = true;
     submitBtn.textContent = 'Confirming in wallet…';
     try {
-      await submitPrediction(currentMatch.contract_address, currentPick, stake);
+      await submitPrediction(contractAddress, pick, stake);
       submitBtn.textContent = 'Submitting…';
 
       // Mirror via the secure endpoint — it verifies the stake on-chain before
       // writing, so the browser never needs Supabase write access.
-      const mirror = await mirrorPrediction(currentMatch.match_id, state.address, 'predict');
+      const mirror = await mirrorPrediction(matchId, state.address, 'predict');
       if (!mirror.ok) {
         console.error('mirror error:', mirror.error);
         showToast(`Prediction is on-chain; the mirror will catch up shortly.`, 'error');
       } else {
-        showToast(`Prediction submitted: ${currentPick.toUpperCase()} · ${stake} GEN`);
+        showToast(`Prediction submitted: ${pick.toUpperCase()} · ${stake} GEN`);
       }
 
-      await renderMatchDetail(currentMatch.match_id);
+      await renderMatchDetail(matchId);
     } catch (err) {
+      // The stake may already be on-chain even when this fires — never claim
+      // the prediction failed unless we know it did.
       console.error(err);
       showToast(err.message || 'Prediction failed', 'error');
       submitBtn.disabled = false;
