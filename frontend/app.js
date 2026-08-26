@@ -12,7 +12,7 @@ import {
   getState as getWalletState,
   connect as connectWallet,
   disconnect as disconnectWallet,
-  switchToStudionet,
+  switchToBradbury,
   trySilentReconnect,
   hasMetaMask,
   shortAddress,
@@ -105,7 +105,7 @@ subscribeWallet(async (state) => {
     currentUsername = null;
     return;
   }
-  if (!state.isStudionet) {
+  if (!state.isBradbury) {
     walletBtn.dataset.state = 'connected';
     walletLabel.textContent = 'Wrong network';
     walletBtn.title = 'Click to switch to Bradbury';
@@ -129,8 +129,8 @@ walletBtn.addEventListener('click', async () => {
     openWalletChooser();
     return;
   }
-  if (!state.isStudionet) {
-    try { await switchToStudionet(); showToast('Switched to Bradbury'); }
+  if (!state.isBradbury) {
+    try { await switchToBradbury(); showToast('Switched to Bradbury'); }
     catch (err) { showToast('Network switch declined', 'error'); }
     return;
   }
@@ -692,7 +692,7 @@ function postponePanelHtml(m, state, canMarkPostponed, isPostponedPending) {
   if (m.status !== 'open') return '';
   if (!canMarkPostponed && !isPostponedPending) return '';
   const connected = Boolean(state.address);
-  const onNet = state.isStudionet;
+  const onNet = state.isBradbury;
   const hint = isPostponedPending
     ? `A results source lists this fixture as <strong>postponed / called off</strong>. That is an off-chain signal only — <strong>refunds are not open yet</strong>. Confirm it on-chain to open refunds.`
     : `This match is past kickoff + 3h and still isn't settled. If it was postponed or abandoned, anyone can open the refund path — it's permissionless.`;
@@ -751,7 +751,7 @@ function renderMyPredictionPanel(mine, m) {
 
 function renderPredictForm(m, pools, state) {
   const connected = Boolean(state.address);
-  const onCorrectNet = state.isStudionet;
+  const onCorrectNet = state.isBradbury;
   return `
     <div class="predict-form">
       <p class="eyebrow">Make your pick</p>
@@ -834,7 +834,7 @@ function attachMatchDetailEvents() {
     if (!submitBtn) return;
     const state = getWalletState();
     if (!state.address) { submitBtn.disabled = true; submitBtn.textContent = 'Connect wallet to predict'; return; }
-    if (!state.isStudionet) { submitBtn.disabled = true; submitBtn.textContent = 'Switch to Bradbury'; return; }
+    if (!state.isBradbury) { submitBtn.disabled = true; submitBtn.textContent = 'Switch to Bradbury'; return; }
     if (!currentPick) { submitBtn.disabled = true; submitBtn.textContent = 'Pick a side'; return; }
     const stake = parseFloat(stakeInput?.value || 0);
     if (!isFinite(stake) || stake < MIN_STAKE_GEN) { submitBtn.disabled = true; submitBtn.textContent = `Min ${MIN_STAKE_GEN} GEN`; return; }

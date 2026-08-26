@@ -11,7 +11,7 @@ export const SUPABASE_URL = 'https://zrmtynbaphvytgpbiquw.supabase.co';
 export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_P7wrcuhfVnJtn8SvFvIYJw_y2-szxH3';
 
 // GenLayer Bradbury testnet — DO NOT CHANGE
-export const STUDIONET = {
+export const BRADBURY = {
   chainId: '0x107d',
   chainIdDecimal: 4221,
   chainName: 'GenLayer Bradbury',

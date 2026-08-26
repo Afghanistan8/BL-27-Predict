@@ -2,12 +2,12 @@
  *
  * Wallet integration (works with OKX, MetaMask, or anything that injects an EVM provider).
  *   - connect / disconnect
- *   - detect & switch to studionet
+ *   - detect & switch to Bradbury
  *   - emit address change events
  *   - persist last connected address for reconnect on reload
  */
 
-import { STUDIONET } from './config.js';
+import { BRADBURY } from './config.js';
 
 /* ---------- provider discovery (EIP-6963) ---------- */
 
@@ -58,7 +58,7 @@ export function hasMetaMask() {
 let state = {
   address: null,
   chainId: null,
-  isStudionet: false,
+  isBradbury: false,
 };
 
 const subs = new Set();
@@ -72,20 +72,20 @@ export function subscribe(cb) {
 function setState(patch) {
   const prev = state;
   const next = { ...state, ...patch };
-  next.isStudionet = toHexChainId(next.chainId) === STUDIONET.chainId.toLowerCase();
+  next.isBradbury = toHexChainId(next.chainId) === BRADBURY.chainId.toLowerCase();
   state = next;
 
   if (state.address) localStorage.setItem('bl27-last-address', state.address);
   else localStorage.removeItem('bl27-last-address');
 
-  // Only notify when something ACTUALLY changed. ensureStudionet() runs before
+  // Only notify when something ACTUALLY changed. ensureBradbury() runs before
   // every signed tx and re-sets the chainId to the value it already had; if that
   // still notified, subscribers would re-render the page in the middle of a
   // submit — wiping the user's selected pick and stake mid-transaction.
   const unchanged =
     prev.address === state.address &&
     toHexChainId(prev.chainId) === toHexChainId(state.chainId) &&
-    prev.isStudionet === state.isStudionet;
+    prev.isBradbury === state.isBradbury;
   if (unchanged) return;
 
   subs.forEach((cb) => cb(state));
@@ -111,9 +111,9 @@ export async function connect(detail) {
   setState({ address: accounts[0]?.toLowerCase() ?? null, chainId });
 
   // Nudge onto Bradbury now, but don't fail the connection if the user
-  // declines — the write path re-checks and blocks there (ensureStudionet).
+  // declines — the write path re-checks and blocks there (ensureBradbury).
   if (toHexChainId(chainId) !== TARGET_CHAIN) {
-    await switchToStudionet().catch((e) => console.warn('network switch declined:', e.message));
+    await switchToBradbury().catch((e) => console.warn('network switch declined:', e.message));
   }
   return state;
 }
@@ -124,7 +124,7 @@ export function disconnect() {
   setState({ address: null, chainId: null });
 }
 
-/* ---------- studionet switching ---------- */
+/* ---------- Bradbury switching ---------- */
 
 // Normalize any chainId shape (0x107d, 0x107D, 4221 decimal, '4221') to lower hex.
 function toHexChainId(id) {
@@ -135,7 +135,7 @@ function toHexChainId(id) {
   return Number.isFinite(n) ? '0x' + n.toString(16) : s.toLowerCase();
 }
 
-const TARGET_CHAIN = STUDIONET.chainId.toLowerCase(); // Bradbury 0x107d (4221)
+const TARGET_CHAIN = BRADBURY.chainId.toLowerCase(); // Bradbury 0x107d (4221)
 
 /* Switch the wallet to Bradbury and VERIFY it landed there.
  *
@@ -144,7 +144,7 @@ const TARGET_CHAIN = STUDIONET.chainId.toLowerCase(); // Bradbury 0x107d (4221)
  * with different codes. We handle 4902 AND -32603 (Coinbase/others) plus the
  * "Unrecognized chain" message, add the chain if needed, then re-read
  * eth_chainId and throw if we're not actually on Bradbury. */
-export async function switchToStudionet() {
+export async function switchToBradbury() {
   const provider = getActiveProvider();
   if (!provider) throw new Error('No wallet available.');
 
@@ -155,17 +155,17 @@ export async function switchToStudionet() {
   }
 
   const addParams = {
-    chainId: STUDIONET.chainId,
-    chainName: STUDIONET.chainName,
-    rpcUrls: STUDIONET.rpcUrls,
-    nativeCurrency: STUDIONET.nativeCurrency,
-    blockExplorerUrls: STUDIONET.blockExplorerUrls,
+    chainId: BRADBURY.chainId,
+    chainName: BRADBURY.chainName,
+    rpcUrls: BRADBURY.rpcUrls,
+    nativeCurrency: BRADBURY.nativeCurrency,
+    blockExplorerUrls: BRADBURY.blockExplorerUrls,
   };
 
   try {
     await provider.request({
       method: 'wallet_switchEthereumChain',
-      params: [{ chainId: STUDIONET.chainId }],
+      params: [{ chainId: BRADBURY.chainId }],
     });
   } catch (err) {
     const missing =
@@ -177,7 +177,7 @@ export async function switchToStudionet() {
       // Add, then explicitly switch again — adding does not reliably activate.
       await provider.request({ method: 'wallet_addEthereumChain', params: [addParams] });
       await provider
-        .request({ method: 'wallet_switchEthereumChain', params: [{ chainId: STUDIONET.chainId }] })
+        .request({ method: 'wallet_switchEthereumChain', params: [{ chainId: BRADBURY.chainId }] })
         .catch(() => {});
     } else {
       throw err;
@@ -189,7 +189,7 @@ export async function switchToStudionet() {
   setState({ chainId: nowHex });
   if (nowHex !== TARGET_CHAIN) {
     throw new Error(
-      `Wallet is still on chain ${parseInt(nowHex, 16)}. Please switch to ${STUDIONET.chainName} (chain ${STUDIONET.chainIdDecimal}) to continue.`
+      `Wallet is still on chain ${parseInt(nowHex, 16)}. Please switch to ${BRADBURY.chainName} (chain ${BRADBURY.chainIdDecimal}) to continue.`
     );
   }
   return state;
@@ -198,13 +198,13 @@ export async function switchToStudionet() {
 /* Hard gate for writes: guarantees the wallet is on Bradbury or throws.
  * Called by contract.js before every signed transaction so a stale chain
  * flag can never let a tx reach genlayer-js on the wrong network. */
-export async function ensureStudionet() {
+export async function ensureBradbury() {
   const provider = getActiveProvider();
   if (!provider) throw new Error('No wallet available.');
   const live = toHexChainId(await provider.request({ method: 'eth_chainId' }));
   setState({ chainId: live });
   if (live !== TARGET_CHAIN) {
-    await switchToStudionet();
+    await switchToBradbury();
   }
   return getActiveProvider();
 }

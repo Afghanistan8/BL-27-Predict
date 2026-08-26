@@ -5,8 +5,8 @@
 
 import { createClient, abi } from 'https://esm.sh/genlayer-js@1.1.8';
 import { testnetBradbury } from 'https://esm.sh/genlayer-js@1.1.8/chains';
-import { STUDIONET, MIN_STAKE_GEN } from './config.js';
-import { ensureStudionet } from './wallet.js';
+import { BRADBURY, MIN_STAKE_GEN } from './config.js';
+import { ensureBradbury } from './wallet.js';
 
 /* ---------- client ---------- */
 
@@ -33,7 +33,7 @@ function readClient() {
 async function writeClient() {
   // Hard gate: guarantee the wallet is on Bradbury before signing, so a stale
   // chain flag can never let a tx reach genlayer-js on the wrong network.
-  const provider = await ensureStudionet();
+  const provider = await ensureBradbury();
   if (!provider) throw new Error('No wallet provider available.');
   // eth_requestAccounts (not eth_accounts): re-authorizes this origin and
   // prompts if the wallet locked, instead of silently returning [] and
